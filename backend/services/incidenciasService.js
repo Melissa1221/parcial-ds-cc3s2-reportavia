@@ -98,6 +98,12 @@ class IncidenciasService {
     return updated;
   }
 
+  agregarAdjuntos(id, adjuntos) {
+    const i = this.repo.agregarAdjuntos(id, adjuntos);
+    if (!i) throw notFound('incidencia no encontrada');
+    return i;
+  }
+
   eliminar(id) {
     if (!this.repo.delete(id)) throw notFound('incidencia no encontrada');
     eventBus.emit('incidencia:eliminada', Number(id));
