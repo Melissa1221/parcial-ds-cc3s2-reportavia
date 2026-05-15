@@ -1,3 +1,6 @@
+const eventBus = require('../patterns/eventBus');
+const { crearNotifier } = require('../patterns/notifierFactory');
+
 const CATEGORIAS = ['bache', 'alumbrado', 'basura', 'seguridad', 'emergencia'];
 const PRIORIDADES = ['baja', 'media', 'alta'];
 const ESTADOS = ['pendiente', 'en_proceso', 'resuelta', 'descartada'];
@@ -21,8 +24,9 @@ function conflict(msg) {
 }
 
 class IncidenciasService {
-  constructor(repo) {
+  constructor(repo, notifierTipo = 'console') {
     this.repo = repo;
+    this.notifier = crearNotifier(notifierTipo);
   }
 
   listar(filtros = {}) {
@@ -55,7 +59,14 @@ class IncidenciasService {
     if (!PRIORIDADES.includes(prioridad)) {
       throw bad(`prioridad debe ser: ${PRIORIDADES.join(', ')}`);
     }
-    return this.repo.create({ ...datos, prioridad });
+
+    const i = this.repo.create({ ...datos, prioridad });
+    eventBus.emit('incidencia:creada', i);
+    this.notifier.send(
+      'operador@municipalidad.gob.pe',
+      `nueva incidencia #${i.id} ${i.categoria}/${i.prioridad} en ${i.direccion}`
+    );
+    return i;
   }
 
   atender(id) {
@@ -64,7 +75,9 @@ class IncidenciasService {
     if (actual.estado !== 'pendiente') {
       throw conflict(`solo se atiende desde "pendiente" (actual: ${actual.estado})`);
     }
-    return this.repo.update(id, { estado: 'en_proceso' });
+    const updated = this.repo.update(id, { estado: 'en_proceso' });
+    eventBus.emit('incidencia:atendida', updated);
+    return updated;
   }
 
   resolver(id) {
@@ -73,14 +86,21 @@ class IncidenciasService {
     if (actual.estado === 'resuelta') {
       throw conflict('ya esta resuelta');
     }
-    return this.repo.update(id, {
+    const updated = this.repo.update(id, {
       estado: 'resuelta',
       resuelto: new Date().toISOString(),
     });
+    eventBus.emit('incidencia:resuelta', updated);
+    this.notifier.send(
+      'ciudadano',
+      `su reporte #${updated.id} fue resuelto`
+    );
+    return updated;
   }
 
   eliminar(id) {
     if (!this.repo.delete(id)) throw notFound('incidencia no encontrada');
+    eventBus.emit('incidencia:eliminada', Number(id));
   }
 }
 
