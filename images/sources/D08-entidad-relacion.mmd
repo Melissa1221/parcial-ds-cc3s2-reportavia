@@ -1,0 +1,30 @@
+erDiagram
+    ciudadano ||--o{ incidencia : "reporta"
+    incidencia ||--o{ incidencia_adjunto : "tiene"
+
+    ciudadano {
+        int id PK
+        char dni UK
+        varchar nombre
+        varchar telefono
+        timestamptz registrado
+    }
+    incidencia {
+        int id PK
+        varchar categoria
+        text descripcion
+        text direccion
+        varchar prioridad
+        varchar estado
+        int ciudadano_id FK
+        timestamptz creado
+        timestamptz resuelto
+    }
+    incidencia_adjunto {
+        int id PK
+        int incidencia_id FK
+        varchar nombre
+        text url
+        varchar mime
+        int bytes
+    }

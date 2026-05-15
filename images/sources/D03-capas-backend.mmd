@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph Backend["Backend (Node.js + Express)"]
+      direction TB
+      R["routes/ (delivery HTTP)"]
+      C["controllers/ (req-res, status codes)"]
+      S["services/ (logica de negocio)"]
+      Re["repositories/ (acceso a datos)"]
+      D["config/db.js (Singleton)"]
+      R --> C --> S --> Re --> D
+    end
+    subgraph Trans["Componentes transversales"]
+      direction TB
+      M["middlewares/<br/>logger, errorHandler, upload"]
+      EB["patterns/eventBus.js<br/>(Observer)"]
+      NF["patterns/notifierFactory.js<br/>(Factory)"]
+    end
+    M -.intercepta.-> R
+    S -.emit.-> EB
+    S -.send.-> NF

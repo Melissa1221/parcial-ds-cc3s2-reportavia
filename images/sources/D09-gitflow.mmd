@@ -1,0 +1,34 @@
+gitGraph
+   commit id: "scaffolding"
+   branch develop
+   checkout develop
+   branch feature/backend-incidencias
+   commit id: "CRUD incidencias"
+   checkout develop
+   merge feature/backend-incidencias
+   branch feature/backend-observer-factory
+   commit id: "eventBus + factory"
+   checkout develop
+   merge feature/backend-observer-factory
+   branch feature/backend-adjuntos
+   commit id: "multer + uploads"
+   checkout develop
+   merge feature/backend-adjuntos
+   branch feature/backend-ciudadanos
+   commit id: "ciudadanos backend"
+   checkout develop
+   merge feature/backend-ciudadanos
+   branch feature/frontend-incidencias-ui
+   commit id: "UI incidencias"
+   checkout develop
+   merge feature/frontend-incidencias-ui
+   branch feature/frontend-ciudadanos
+   commit id: "ciudadanos UI"
+   checkout develop
+   merge feature/frontend-ciudadanos
+   branch release/v1.0.0
+   commit id: "release v1.0.0"
+   checkout main
+   merge release/v1.0.0 tag: "v1.0.0"
+   checkout develop
+   merge release/v1.0.0

@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> pendiente : POST /api/incidencias
+    pendiente --> en_proceso : PATCH /:id/atender
+    pendiente --> descartada : DELETE /:id (cierre)
+    en_proceso --> resuelta : PATCH /:id/resolver
+    pendiente --> resuelta : PATCH /:id/resolver
+    resuelta --> [*]
+    descartada --> [*]
+    note right of pendiente
+        Estado inicial al crear.
+        Intentar atender desde
+        otro estado retorna 409.
+    end note

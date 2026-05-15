@@ -1,0 +1,18 @@
+flowchart LR
+    subgraph Client["Cliente (Browser)"]
+      SPA[SPA React + TS + Vite<br/>:5173]
+    end
+    subgraph Server["Servidor de aplicacion (Node.js 18+)"]
+      API[Express API + multer<br/>:3001]
+      FS[(uploads/<br/>filesystem local)]
+      MEM[(Almacen en memoria<br/>Map por entidad)]
+    end
+    subgraph Prod["Persistencia en produccion (opcional)"]
+      PG[(PostgreSQL)]
+      S3[(S3 / GCS)]
+    end
+    SPA -->|HTTPS - JSON / multipart| API
+    API --- MEM
+    API --- FS
+    API -.upgrade.-> PG
+    API -.upgrade.-> S3

@@ -1,0 +1,7 @@
+flowchart LR
+    C([Ciudadano]) -->|reporta / consulta| RV[(ReportaVia<br/>Backend + UI)]
+    O([Operador municipal]) -->|atiende / resuelve| RV
+    A([Administrador]) -.->|configura notifier| RV
+    RV -->|lee / escribe| DB[(Almacen de datos<br/>Map / PostgreSQL)]
+    RV -->|guarda / sirve| FS[(Almacenamiento<br/>de adjuntos)]
+    RV -->|envia evento| N[Notificaciones<br/>console / email / SMS]
