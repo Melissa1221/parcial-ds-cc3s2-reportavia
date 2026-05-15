@@ -1,0 +1,10 @@
+node_modules/
+backend/uploads/
+*.log
+.DS_Store
+.env
+.env.local
+
+# Docs y diagramas se commitean al final
+docs/
+images/
