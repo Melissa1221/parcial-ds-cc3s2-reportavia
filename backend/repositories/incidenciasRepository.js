@@ -20,7 +20,7 @@ class IncidenciasRepository {
     return this.tabla.get(Number(id)) || null;
   }
 
-  create({ categoria, descripcion, direccion, prioridad, ciudadanoId }) {
+  create({ categoria, descripcion, direccion, prioridad, ciudadanoId, adjuntos }) {
     const id = db.nextId('incidencias');
     const incidencia = {
       id,
@@ -29,6 +29,7 @@ class IncidenciasRepository {
       direccion,
       prioridad,
       ciudadanoId: ciudadanoId || null,
+      adjuntos: adjuntos || [],
       estado: 'pendiente',
       creado: new Date().toISOString(),
       resuelto: null,
@@ -43,6 +44,14 @@ class IncidenciasRepository {
     const actualizado = { ...actual, ...datos, id: actual.id };
     this.tabla.set(actual.id, actualizado);
     return actualizado;
+  }
+
+  agregarAdjuntos(id, adjuntos) {
+    const actual = this.findById(id);
+    if (!actual) return null;
+    actual.adjuntos = [...(actual.adjuntos || []), ...adjuntos];
+    this.tabla.set(actual.id, actual);
+    return actual;
   }
 
   delete(id) {

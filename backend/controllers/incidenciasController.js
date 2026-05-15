@@ -38,3 +38,23 @@ exports.eliminar = (req, res, next) => {
     res.status(204).send();
   } catch (e) { next(e); }
 };
+
+exports.subirAdjuntos = (req, res, next) => {
+  try {
+    const archivos = (req.files || []).map(f => ({
+      nombre: f.originalname,
+      url: `/uploads/${f.filename}`,
+      mime: f.mimetype,
+      bytes: f.size,
+    }));
+    if (archivos.length === 0) {
+      const e = new Error('no se enviaron archivos');
+      e.statusCode = 400;
+      throw e;
+    }
+    const i = service.agregarAdjuntos(req.params.id, archivos);
+    res.status(201).json(i);
+  } catch (e) { next(e); }
+};
+
+exports._service = service;
