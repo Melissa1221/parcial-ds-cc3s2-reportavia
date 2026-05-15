@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor C as Ciudadano
+    participant F as IncidenciaForm
+    participant H as useIncidencias
+    participant A as apiClient
+    participant E as Express
+    participant S as IncidenciasService
+    participant R as IncidenciasRepository
+    participant B as EventBus
+    participant N as Notifier
+
+    C->>F: submit(form)
+    F->>H: crear(datos, archivos)
+    H->>A: post('/incidencias', datos)
+    A->>E: POST /api/incidencias
+    E->>S: service.crear(body)
+    S->>R: repo.create(...)
+    R-->>S: incidencia (id=N)
+    S-)B: emit('incidencia:creada')
+    S-)N: send(operador, ...)
+    S-->>E: incidencia
+    E-->>A: 201 Created
+    A-->>H: json
+    Note over H,A: si hay archivos
+    H->>A: postForm('/incidencias/:id/adjuntos')
+    A->>E: POST multipart
+    E->>S: agregarAdjuntos(id, files)
+    S->>R: repo.agregarAdjuntos
+    R-->>S: incidencia actualizada
+    S-->>E: incidencia
+    E-->>A: 201
+    A-->>H: json
+    H-->>F: setState + toast
+    F-->>C: reset formulario

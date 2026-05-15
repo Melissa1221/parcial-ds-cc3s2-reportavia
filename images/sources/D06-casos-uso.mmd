@@ -1,0 +1,14 @@
+flowchart LR
+    C([Ciudadano])
+    O([Operador municipal])
+    subgraph Sistema["Sistema ReportaVia"]
+      UC1((CU-01<br/>Registrar incidencia))
+      UC1b((Adjuntar evidencia))
+      UC2((CU-02<br/>Atender y resolver))
+      UC3((CU-03<br/>Consultar y filtrar))
+    end
+    C --> UC1
+    UC1 -.include.-> UC1b
+    O --> UC2
+    C --> UC3
+    O --> UC3

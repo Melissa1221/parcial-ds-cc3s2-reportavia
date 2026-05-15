@@ -1,0 +1,5 @@
+flowchart LR
+    C([Ciudadano]) -->|CU-01 reportar| RV
+    O([Operador]) -->|CU-02 atender / resolver| RV
+    A([Ambos]) <-->|CU-03 consultar y filtrar| RV
+    RV[ReportaVia]

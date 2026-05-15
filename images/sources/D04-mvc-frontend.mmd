@@ -1,0 +1,12 @@
+flowchart TD
+    V[View<br/>componentes .tsx<br/>IncidenciasPage / Form / List]
+    C[Controller<br/>custom hooks<br/>useIncidencias, useCiudadanos]
+    M[Model<br/>services .ts<br/>incidenciasService, ciudadanosService]
+    A[ApiClient<br/>Adapter + Singleton]
+    B[Backend REST]
+    T[ToastContext<br/>Observer global]
+    V --> C
+    C --> M
+    M --> A
+    A -->|HTTP / JSON / multipart| B
+    T -.notifica.-> V
